@@ -1,0 +1,2299 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel de Estudos | SEEDF · Pedagogia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F6F6F3;
+      --panel: #FFFFFF;
+      --ink: #131313;
+      --muted: #7D7D7D;
+      --muted-light: #A3A3A3;
+      --line: #EBEBE8;
+      --accent: #F59E0B;
+      --accent-soft: #FFF7E8;
+      --accent-strong: #D97706;
+      --accent-text: #734A00;
+      --green: #25CD25;
+      --green-dark: #189C18;
+      --green-bg: #EAFBEF;
+      --red: #B01212;
+      --red-bg: #FEECEC;
+      --radius-xl: 20px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --shadow: 0 4px 20px rgba(19, 19, 19, .035);
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html,
+    body {
+      height: 100%
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit
+    }
+
+    button {
+      cursor: pointer
+    }
+
+    .shell {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 18px;
+      min-height: 100vh;
+      padding: 18px;
+      max-width: 1600px;
+      margin: 0 auto;
+    }
+
+    /* SIDEBAR */
+    .side {
+      background: var(--panel);
+      border-radius: var(--radius-xl);
+      padding: 22px 16px 18px;
+      position: sticky;
+      top: 18px;
+      height: calc(100vh - 36px);
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--line);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 10px 18px;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #FFCA61 0%, #F59E0B 100%);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 15px;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, .25);
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -.2px;
+      line-height: 1.15;
+    }
+
+    .brand-text small {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    .side-search {
+      position: relative;
+      margin: 0 4px 16px;
+    }
+
+    .side-search input {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: #FAFAFA;
+      border-radius: 999px;
+      padding: 9px 14px 9px 34px;
+      font-size: 12px;
+      color: var(--ink);
+      outline: none;
+      transition: .15s;
+    }
+
+    .side-search input:focus {
+      border-color: var(--accent);
+      background: #fff;
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .side-search::before {
+      content: "⌕";
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-52%);
+      color: var(--muted);
+      font-size: 15px;
+      pointer-events: none;
+    }
+
+    .nav {
+      display: grid;
+      gap: 4px;
+    }
+
+    .nav button {
+      border: 0;
+      background: transparent;
+      color: #454545;
+      text-align: left;
+      padding: 11px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      transition: .15s ease;
+    }
+
+    .nav button:hover {
+      background: #F6F6F3;
+      color: var(--ink);
+    }
+
+    .nav button.active {
+      background: var(--accent-soft);
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .nav .ico {
+      width: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #7D7D7D;
+      font-size: 14px;
+    }
+
+    .nav button.active .ico {
+      color: var(--accent-strong);
+    }
+
+    .side-bottom {
+      margin-top: auto;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+
+    .profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 8px 12px;
+    }
+
+    .avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent-strong);
+      font-weight: 700;
+      font-size: 13px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .profile-name {
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    .role-badge {
+      display: inline-block;
+      margin-top: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #FFCD71;
+      color: #131313;
+      font-size: 10px;
+      font-weight: 600;
+    }
+
+    .side-actions {
+      display: grid;
+      gap: 4px;
+    }
+
+    .side-link {
+      border: 0;
+      background: transparent;
+      color: #454545;
+      text-align: left;
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      cursor: pointer;
+    }
+
+    .side-link:hover {
+      background: #F6F6F3
+    }
+
+    .side-link.accent {
+      color: var(--red)
+    }
+
+    .side-meta {
+      padding: 10px 10px 0;
+      color: var(--muted);
+      font-size: 10px;
+      line-height: 1.45;
+    }
+
+    /* MAIN */
+    main {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      padding: 4px 4px 2px;
+    }
+
+    .topbar h1 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -.4px;
+    }
+
+    .topbar .date {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 3px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .btn {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      transition: .15s;
+    }
+
+    .btn:hover {
+      border-color: #d4d4cf;
+      background: #fafafa
+    }
+
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .btn.primary:hover {
+      background: var(--accent-strong);
+      border-color: var(--accent-strong)
+    }
+
+    .btn.soft {
+      background: var(--accent-soft);
+      border-color: #F6E0B5;
+      color: var(--accent-text);
+    }
+
+    .btn.ghost-link {
+      border: 0;
+      background: transparent;
+      color: var(--accent-text);
+      padding: 4px 0;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .btn.ghost-link:hover {
+      color: var(--accent-strong)
+    }
+
+    .view {
+      display: none;
+      animation: fade .18s ease
+    }
+
+    .view.active {
+      display: block
+    }
+
+    @keyframes fade {
+      from {
+        opacity: .4;
+        transform: translateY(3px)
+      }
+
+      to {
+        opacity: 1;
+        transform: none
+      }
+    }
+
+    /* CARDS & GRIDS */
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .grid {
+      display: grid;
+      gap: 16px
+    }
+
+    .stats-top {
+      grid-template-columns: 1fr 1fr 1fr
+    }
+
+    .mid-grid {
+      grid-template-columns: 1.15fr 1fr
+    }
+
+    .bot-grid {
+      grid-template-columns: 1fr 1fr 1.25fr
+    }
+
+    .two {
+      grid-template-columns: 1.25fr .75fr
+    }
+
+    .three {
+      grid-template-columns: repeat(3, 1fr)
+    }
+
+    .kpi-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+      margin: 0 0 14px;
+    }
+
+    .kpi-value-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .kpi-value {
+      font-size: 38px;
+      font-weight: 700;
+      letter-spacing: -1.4px;
+      line-height: 1.05;
+    }
+
+    .kpi-trend {
+      color: var(--green-dark);
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .kpi-sub {
+      font-size: 12px;
+      color: #454545;
+      margin-top: 8px;
+      min-height: 18px;
+    }
+
+    .kpi-foot {
+      margin-top: 18px;
+    }
+
+    /* GAUGE */
+    .gauge-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .gauge-card .kpi-title {
+      width: 100%;
+      text-align: center;
+      margin-bottom: 6px
+    }
+
+    .gauge-wrap {
+      position: relative;
+      width: 190px;
+      height: 105px;
+      margin: 4px auto 6px;
+    }
+
+    .gauge-wrap svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible
+    }
+
+    .gauge-center {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 8px;
+      text-align: center;
+    }
+
+    .gauge-pct {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -.8px;
+    }
+
+    .gauge-cap {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* CARD HEADER */
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .card-head h2 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -.2px;
+    }
+
+    .card-head p {
+      margin: 3px 0 0;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* LIST ROWS */
+    .list-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 12px;
+      border-radius: 14px;
+      transition: .15s;
+    }
+
+    .list-row:hover {
+      background: #FAFAFA
+    }
+
+    .list-row.highlight {
+      background: var(--accent-soft)
+    }
+
+    .list-row .row-main {
+      flex: 1;
+      min-width: 0
+    }
+
+    .list-row .row-title {
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .list-row .row-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .list-row .row-check {
+      accent-color: var(--accent-strong);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    .list-row .row-actions {
+      display: flex;
+      gap: 6px;
+      color: var(--accent-text);
+      font-size: 12px;
+    }
+
+    /* CHART */
+    .chart-box {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .chart-svg-wrap {
+      width: 100%;
+      height: 155px;
+      margin-top: 6px;
+    }
+
+    .mini-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .mini-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .mini-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .mini-val {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--accent-text);
+      letter-spacing: -.4px;
+    }
+
+    .mini-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    /* TOP AREAS BARS */
+    .amber-bar-item {
+      margin-bottom: 10px;
+    }
+
+    .amber-bar-item:last-child {
+      margin-bottom: 0
+    }
+
+    .amber-bar-track {
+      width: 100%;
+      height: 28px;
+      background: #FBFBFB;
+      border-radius: 8px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .amber-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #FFCD71 0%, #FFF2D6 100%);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      padding-left: 10px;
+      min-width: 68px;
+      transition: width .35s ease;
+    }
+
+    .amber-bar-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .amber-bar-pct {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 11px;
+      font-weight: 600;
+      color: #454545;
+    }
+
+    /* CHIPS */
+    .chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent-soft);
+      color: #454545;
+      border: 0;
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 12px;
+      font-weight: 500;
+      transition: .15s;
+    }
+
+    .chip:hover {
+      background: #FDECC8;
+      color: var(--ink)
+    }
+
+    .chip .plus {
+      width: 16px;
+      height: 16px;
+      border-radius: 5px;
+      border: 1.3px solid var(--accent-text);
+      color: var(--accent-text);
+      display: inline-grid;
+      place-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    /* AVATAR DOTS */
+    .dots-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .day-dot {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      background: #F6F6F3;
+      color: #454545;
+      border: 2px solid transparent;
+    }
+
+    .day-dot.active {
+      background: var(--accent-soft);
+      color: var(--accent-strong);
+      border-color: #FFCD71;
+    }
+
+    .day-dot.rest {
+      background: #FAFAFA;
+      color: var(--muted-light);
+    }
+
+    /* PILLS & UTILITIES */
+    .pill {
+      display: inline-block;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: #F2F2EE;
+      color: #454545;
+      font-size: 10px;
+      font-weight: 600;
+    }
+
+    .pill.amber {
+      background: var(--accent-soft);
+      color: var(--accent-text)
+    }
+
+    .pill.green {
+      background: var(--green-bg);
+      color: var(--green-dark)
+    }
+
+    .pill.red {
+      background: var(--red-bg);
+      color: var(--red)
+    }
+
+    .muted {
+      color: var(--muted)
+    }
+
+    .small {
+      font-size: 11px
+    }
+
+    .empty {
+      text-align: center;
+      padding: 26px 14px;
+      color: var(--muted);
+      font-size: 12px
+    }
+
+    .progress {
+      height: 8px;
+      background: #F1F1EC;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress span {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, #FFCA61 0%, #F59E0B 100%);
+      border-radius: 999px;
+    }
+
+    /* TOOLBAR & FIELDS */
+    .toolbar {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .field {
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 12px;
+      color: var(--ink);
+      min-width: 140px;
+      outline: none;
+    }
+
+    .field:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft)
+    }
+
+    .field.search {
+      flex: 1;
+      min-width: 220px;
+      border-radius: 999px
+    }
+
+    .field.full {
+      width: 100%
+    }
+
+    textarea.field {
+      width: 100%;
+      min-height: 76px;
+      resize: vertical
+    }
+
+    /* NOTICE */
+    .notice {
+      padding: 12px 16px;
+      background: var(--accent-soft);
+      border: 1px solid #F6E0B5;
+      border-radius: 14px;
+      color: var(--accent-text);
+      font-size: 12px;
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    /* TOPICS */
+    .topic-group {
+      margin-bottom: 14px
+    }
+
+    .topic-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .topic-list {
+      margin-top: 12px;
+      display: grid;
+      gap: 8px
+    }
+
+    .topic {
+      display: grid;
+      grid-template-columns: 22px minmax(0, 1fr) 145px;
+      gap: 12px;
+      align-items: center;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fff;
+      transition: .15s;
+    }
+
+    .topic:hover {
+      border-color: #dcdcd6
+    }
+
+    .topic input[type=checkbox] {
+      accent-color: var(--accent-strong);
+      width: 16px;
+      height: 16px;
+      cursor: pointer
+    }
+
+    .topic-name {
+      font-size: 13px;
+      font-weight: 600
+    }
+
+    .topic-desc {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 3px;
+      line-height: 1.45
+    }
+
+    .topic select {
+      width: 100%;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 7px 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #FAFAFA;
+      color: var(--ink);
+    }
+
+    .topic.done {
+      background: var(--accent-soft);
+      border-color: #F5DFB0
+    }
+
+    .topic.done .topic-name {
+      text-decoration: line-through;
+      color: var(--accent-text)
+    }
+
+    /* QUESTIONS */
+    .question {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 10px;
+      background: #fff;
+    }
+
+    .qmeta {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px
+    }
+
+    .qtext {
+      font-size: 13px;
+      line-height: 1.6;
+      font-weight: 600
+    }
+
+    .qopts {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px
+    }
+
+    .qopts button {
+      border: 1px solid var(--line);
+      background: #FAFAFA;
+      border-radius: 999px;
+      padding: 8px 18px;
+      font-size: 12px;
+      font-weight: 600;
+      transition: .15s;
+    }
+
+    .qopts button:hover {
+      border-color: var(--accent)
+    }
+
+    .qopts button.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent-text);
+    }
+
+    .feedback {
+      font-size: 12px;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #F6F6F3;
+      line-height: 1.5;
+    }
+
+    .feedback.ok {
+      background: var(--green-bg);
+      color: #146814
+    }
+
+    .feedback.no {
+      background: var(--red-bg);
+      color: var(--red)
+    }
+
+    /* FORM GRID */
+    .formgrid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px
+    }
+
+    .formgrid .wide {
+      grid-column: 1/-1
+    }
+
+    label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: #454545;
+      margin-bottom: 5px
+    }
+
+    /* QUIZ */
+    .quizbox {
+      max-width: 820px;
+      margin: auto
+    }
+
+    .quiztop {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px
+    }
+
+    .quizquestion {
+      font-size: 17px;
+      line-height: 1.6;
+      font-weight: 600;
+      margin: 18px 0
+    }
+
+    .quizanswer {
+      display: flex;
+      gap: 10px
+    }
+
+    .quizanswer button {
+      flex: 1;
+      padding: 14px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: #fff;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .quizanswer button:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft)
+    }
+
+    /* REVIEWS & TABLES */
+    .review-item {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 12px;
+      align-items: center;
+    }
+
+    .review-item:last-child {
+      border: 0
+    }
+
+    .table-wrap {
+      overflow: auto
+    }
+
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px
+    }
+
+    .table th {
+      text-align: left;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .4px;
+      padding: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .table td {
+      padding: 11px 10px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+
+    .barrow {
+      display: grid;
+      grid-template-columns: 115px 1fr 40px;
+      align-items: center;
+      gap: 10px;
+      margin: 14px 0;
+      font-size: 12px;
+    }
+
+    .barrow strong {
+      text-align: right;
+      font-size: 11px;
+      color: var(--accent-text)
+    }
+
+    @media(max-width:1120px) {
+      .shell {
+        grid-template-columns: 1fr;
+        padding: 12px
+      }
+
+      .side {
+        height: auto;
+        position: relative;
+        top: 0;
+        padding: 16px
+      }
+
+      .side-bottom,
+      .side-search {
+        display: none
+      }
+
+      .nav {
+        display: flex;
+        overflow: auto;
+        gap: 6px
+      }
+
+      .nav button {
+        white-space: nowrap;
+        padding: 9px 14px
+      }
+
+      .stats-top,
+      .mid-grid,
+      .bot-grid,
+      .two,
+      .three {
+        grid-template-columns: 1fr
+      }
+    }
+
+    @media(max-width:640px) {
+      .topbar {
+        flex-direction: column;
+        align-items: flex-start
+      }
+
+      .mini-stats {
+        grid-template-columns: 1fr 1fr
+      }
+
+      .topic {
+        grid-template-columns: 20px 1fr
+      }
+
+      .topic select {
+        grid-column: 2
+      }
+
+      .formgrid {
+        grid-template-columns: 1fr
+      }
+
+      .formgrid .wide {
+        grid-column: auto
+      }
+
+      .quizanswer {
+        flex-direction: column
+      }
+    }
+  </style>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+</head>
+
+<body>
+  <div class="shell">
+    <aside class="side">
+      <div class="brand">
+        <div class="brand-mark">S</div>
+        <div class="brand-text">
+          SEEDF Studio
+          <small>Pedagogia · Edital 50/2026</small>
+        </div>
+      </div>
+
+      <div class="side-search">
+        <input type="text" id="globalSearch" placeholder="Buscar tópico..." oninput="handleGlobalSearch(this.value)">
+      </div>
+
+      <nav class="nav" id="nav">
+        <button class="active" data-view="dashboard"><span class="ico">▦</span> Visão geral</button>
+        <button data-view="edital"><span class="ico">☷</span> Checklist do edital</button>
+        <button data-view="questoes"><span class="ico">◎</span> Questões</button>
+        <button data-view="simulados"><span class="ico">◷</span> Simulados</button>
+        <button data-view="revisoes"><span class="ico">↻</span> Revisões</button>
+        <button data-view="plano"><span class="ico">▤</span> Plano de estudos</button>
+      </nav>
+
+      <div class="side-bottom">
+        <div class="profile">
+          <div class="avatar">ED</div>
+          <div>
+            <div class="profile-name">Candidato</div>
+            <span class="role-badge">Cargo 68 · Pedagogia</span>
+          </div>
+        </div>
+        <div class="side-actions">
+          <button class="side-link" onclick="exportData()">↓ Exportar backup</button>
+          <label class="side-link" style="margin:0">↑ Importar backup<input type="file" accept="application/json" hidden
+              onchange="importData(event)"></label>
+        </div>
+        <div class="side-meta">
+          Banca: Instituto Quadrix<br>
+          Dados salvos localmente no navegador.
+        </div>
+      </div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <div>
+          <h1 id="pageTitle">Visão geral</h1>
+          <div class="date">Prova objetiva: 16/05/2027 · Discursivas: 01/08/2027</div>
+        </div>
+        <div class="actions">
+          <button class="btn" onclick="exportData()">Exportar</button>
+          <label class="btn soft" style="margin:0;cursor:pointer">Importar<input type="file" accept="application/json"
+              hidden onchange="importData(event)"></label>
+          <button class="btn primary" onclick="showView('simulados')">Novo simulado</button>
+        </div>
+      </header>
+
+      <!-- DASHBOARD -->
+      <section class="view active" id="dashboard">
+        <div class="grid stats-top">
+          <div class="card">
+            <div class="kpi-title">Edital concluído</div>
+            <div class="kpi-value-row">
+              <div class="kpi-value" id="overallPct">0%</div>
+              <span class="kpi-trend">↗</span>
+            </div>
+            <div class="kpi-sub" id="topicCount">0 de 0 tópicos concluídos</div>
+            <div class="kpi-foot">
+              <button class="btn ghost-link" onclick="showView('edital')">Ver checklist →</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="kpi-title">Revisões pendentes</div>
+            <div class="kpi-value-row">
+              <div class="kpi-value" id="pendingReviews">0</div>
+            </div>
+            <div class="kpi-sub" id="answeredSub">Ciclo D+1 · D+7 · D+30</div>
+            <div class="kpi-foot">
+              <button class="btn ghost-link" onclick="showView('revisoes')">Abrir revisões →</button>
+            </div>
+          </div>
+
+          <div class="card gauge-card">
+            <div class="kpi-title">Meta de acertos</div>
+            <div class="gauge-wrap">
+              <svg viewBox="0 0 200 110">
+                <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="#FFF4DC" stroke-width="18"
+                  stroke-linecap="round" />
+                <path id="gaugeArc" d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="#FFCD71" stroke-width="18"
+                  stroke-linecap="round" stroke-dasharray="251.3" stroke-dashoffset="251.3" />
+              </svg>
+              <div class="gauge-center">
+                <div class="gauge-pct" id="accuracyPct">0%</div>
+                <div class="gauge-cap" id="answeredTotal">0 questões</div>
+              </div>
+            </div>
+            <div class="kpi-foot" style="margin-top:4px">
+              <button class="btn ghost-link" onclick="showView('questoes')">Resolver questões →</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid mid-grid" style="margin-top:16px">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2>Foco de hoje</h2>
+                <p>Ciclo fixo de 60 min/dia · 6 dias por semana</p>
+              </div>
+              <span class="pill amber">60 min</span>
+            </div>
+            <div id="todayTasks"></div>
+            <div class="kpi-foot">
+              <button class="btn ghost-link" onclick="showView('plano')">Ver plano completo →</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="chart-box">
+              <div class="card-head" style="margin-bottom:4px">
+                <h2>Evolução de estudos</h2>
+                <span class="pill">Por área</span>
+              </div>
+              <div class="chart-svg-wrap" id="growthChart"></div>
+            </div>
+            <div class="mini-stats">
+              <div class="mini-card">
+                <div class="mini-label">Horas totais</div>
+                <div class="mini-val" id="hoursTotal">0.0h</div>
+                <div class="mini-sub">Meta: 6h/sem</div>
+              </div>
+              <div class="mini-card">
+                <div class="mini-label">Prova objetiva</div>
+                <div class="mini-val" id="daysObjective">—</div>
+                <div class="mini-sub">16/05/2027</div>
+              </div>
+              <div class="mini-card">
+                <div class="mini-label">Discursivas</div>
+                <div class="mini-val" id="daysDiscursive">—</div>
+                <div class="mini-sub">01/08/2027</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid bot-grid" style="margin-top:16px">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2>Ciclo semanal</h2>
+                <p>Dia destacado: hoje</p>
+              </div>
+            </div>
+            <div class="dots-row" id="weekDots"></div>
+            <div id="simSummary" class="small muted"
+              style="margin-top:16px;padding-top:12px;border-top:1px solid var(--line)">Nenhum simulado concluído ainda.
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>Progresso por área</h2>
+            </div>
+            <div id="areaBars"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>Atalhos de estudo</h2>
+            </div>
+            <div class="chips-wrap">
+              <button class="chip" onclick="jumpArea('Específicos')"><span class="plus">+</span> Alfabetização</button>
+              <button class="chip" onclick="jumpArea('Complementares')"><span class="plus">+</span> Inclusão &
+                AEE</button>
+              <button class="chip" onclick="jumpArea('Básicos')"><span class="plus">+</span> Português</button>
+              <button class="chip" onclick="jumpArea('Específicos')"><span class="plus">+</span> BNCC</button>
+              <button class="chip" onclick="showView('questoes')"><span class="plus">+</span> Questões C/E</button>
+              <button class="chip" onclick="showView('revisoes')"><span class="plus">+</span> Revisão D+7</button>
+              <button class="chip" onclick="showView('simulados')"><span class="plus">+</span> Simulado</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHECKLIST DO EDITAL -->
+      <section class="view" id="edital">
+        <div class="notice"><b>Como usar:</b> marque o tópico como concluído somente depois de estudar, resolver
+          questões e registrar os pontos de dúvida. O status “Revisar” não conta como concluído. O checklist organiza o
+          conteúdo do cargo 68 e não substitui a leitura do Anexo II e eventuais retificações.</div>
+        <div class="toolbar">
+          <input class="field search" id="topicSearch" placeholder="Buscar tópico, lei ou palavra-chave..."
+            oninput="renderTopics()">
+          <select class="field" id="areaFilter" onchange="renderTopics()">
+            <option value="all">Todas as áreas</option>
+            <option value="Básicos">Conhecimentos básicos</option>
+            <option value="Complementares">Conhecimentos complementares</option>
+            <option value="Específicos">Conhecimentos específicos</option>
+          </select>
+          <select class="field" id="statusFilter" onchange="renderTopics()">
+            <option value="all">Todos os status</option>
+            <option value="Não iniciado">Não iniciado</option>
+            <option value="Estudando">Estudando</option>
+            <option value="Revisar">Revisar</option>
+            <option value="Concluído">Concluído</option>
+          </select>
+        </div>
+        <div id="topicsContainer"></div>
+      </section>
+
+      <!-- QUESTÕES -->
+      <section class="view" id="questoes">
+        <div class="grid two">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2>Banco de questões</h2>
+                <p>Resolva itens C/E no estilo Quadrix</p>
+              </div>
+              <span class="pill amber" id="questionCount">0 itens</span>
+            </div>
+            <div class="toolbar">
+              <select class="field" id="qArea" onchange="onQuestionAreaChange()">
+                <option value="all">Todas as áreas</option>
+              </select>
+              <select class="field" id="qTopic" onchange="renderQuestions()">
+                <option value="all">Todos os tópicos</option>
+              </select>
+              <input class="field search" id="qSearch" placeholder="Filtrar questões..." oninput="renderQuestions()">
+              <button class="btn" type="button" onclick="limparFiltrosQuestoes()">Limpar</button>
+            </div>
+            <div id="questionList"></div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2>Adicionar questão</h2>
+                <p>Cadastre itens próprios, de provas ou materiais</p>
+              </div>
+            </div>
+            <div class="formgrid">
+              <div class="wide"><label>Enunciado</label><textarea class="field full" id="newQText"
+                  placeholder="Digite o enunciado do item..."></textarea></div>
+              <div><label>Área</label><select class="field full" id="newQArea">
+                  <option>Básicos</option>
+                  <option>Complementares</option>
+                  <option>Específicos</option>
+                </select></div>
+              <div><label>Tópico</label><input class="field full" id="newQTopic" placeholder="Ex.: Avaliação formativa">
+              </div>
+              <div><label>Gabarito</label><select class="field full" id="newQAnswer">
+                  <option value="C">Certo</option>
+                  <option value="E">Errado</option>
+                </select></div>
+              <div class="wide"><label>Comentário / justificativa</label><textarea class="field full" id="newQExplain"
+                  placeholder="Explique por que o item está certo ou errado..."></textarea></div>
+            </div>
+            <button class="btn primary" style="margin-top:12px" onclick="addQuestion()">Salvar questão</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SIMULADOS -->
+      <section class="view" id="simulados">
+        <div class="grid two">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2>Novo simulado</h2>
+                <p>Monte uma bateria com as questões cadastradas</p>
+              </div>
+            </div>
+            <div class="formgrid">
+              <div><label>Quantidade de itens</label><select class="field full" id="simQty">
+                  <option>10</option>
+                  <option selected>20</option>
+                  <option>30</option>
+                  <option>40</option>
+                  <option>60</option>
+                </select></div>
+              <div><label>Área</label><select class="field full" id="simArea">
+                  <option value="all">Todas as áreas</option>
+                  <option>Básicos</option>
+                  <option>Complementares</option>
+                  <option>Específicos</option>
+                </select></div>
+            </div>
+            <p class="muted small" style="line-height:1.5">Regra de pontuação: +1 por acerto, −1 por erro e 0 por item
+              em branco. O resultado depende das questões cadastradas e não representa uma prova oficial.</p>
+            <button class="btn primary" onclick="startSim()">Iniciar simulado</button>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2>Histórico</h2>
+                <p>Resultados registrados neste navegador</p>
+              </div>
+            </div>
+            <div id="simHistory" class="empty">Nenhum simulado realizado.</div>
+          </div>
+        </div>
+        <div id="quizArea" style="margin-top:16px"></div>
+      </section>
+
+      <!-- REVISÕES -->
+      <section class="view" id="revisoes">
+        <div class="grid two">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2>Fila de revisões</h2>
+                <p>Agendamento espaçado a partir dos tópicos estudados</p>
+              </div>
+              <span class="pill amber" id="reviewBadge">0 pendentes</span>
+            </div>
+            <div id="reviewList"></div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2>Agendar revisão</h2>
+                <p>Crie uma revisão manual de qualquer conteúdo</p>
+              </div>
+            </div>
+            <label>Tópico / assunto</label>
+            <input class="field full" id="reviewTopic" placeholder="Ex.: Vygotsky — mediação e ZDP">
+            <label style="margin-top:10px">Data da revisão</label>
+            <input class="field full" type="date" id="reviewDate">
+            <label style="margin-top:10px">Observação</label>
+            <textarea class="field full" id="reviewNote" placeholder="O que precisa recuperar da memória?"></textarea>
+            <button class="btn primary" style="margin-top:12px" onclick="addReview()">Agendar revisão</button>
+          </div>
+        </div>
+        <div class="card" style="margin-top:16px">
+          <h2 style="font-size:15px;margin:0 0 12px">Ciclo recomendado</h2>
+          <div class="grid three">
+            <div><span class="pill amber">D+1</span>
+              <p class="small muted">Revisão curta no dia seguinte: tente explicar o conteúdo sem consultar o material.
+              </p>
+            </div>
+            <div><span class="pill amber">D+7</span>
+              <p class="small muted">Recupere os conceitos principais e resolva questões do tópico.</p>
+            </div>
+            <div><span class="pill amber">D+30</span>
+              <p class="small muted">Faça revisão cumulativa, priorizando erros e pontos esquecidos.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PLANO -->
+      <section class="view" id="plano">
+        <div class="grid two">
+          <div class="card">
+            <h2 style="font-size:16px;margin:0 0 4px">Distribuição semanal</h2>
+            <p class="small muted" style="margin-top:0">Base: 1 hora por dia, 6 dias por semana (6h semanais).</p>
+            <div class="barrow"><span>Específicos</span>
+              <div class="progress"><span style="width:40%"></span></div><strong>40%</strong>
+            </div>
+            <div class="barrow"><span>Complementares</span>
+              <div class="progress"><span style="width:25%"></span></div><strong>25%</strong>
+            </div>
+            <div class="barrow"><span>Básicos</span>
+              <div class="progress"><span style="width:20%"></span></div><strong>20%</strong>
+            </div>
+            <div class="barrow"><span>Discursivas</span>
+              <div class="progress"><span style="width:15%"></span></div><strong>15%</strong>
+            </div>
+            <p class="small muted">Sessão padrão: 35 min teoria/legislação + 15 min questões C/E + 10 min revisão ativa.
+            </p>
+          </div>
+          <div class="card">
+            <h2 style="font-size:16px;margin:0 0 8px">Ciclo semanal fixo</h2>
+            <div id="weeklyPlan"></div>
+          </div>
+        </div>
+
+        <div style="margin:20px 0 10px">
+          <h2 style="font-size:16px;margin:0">Etapas até as provas</h2>
+          <p class="small muted" style="margin:3px 0 0">Roteiro de preparação conforme o cronograma definido</p>
+        </div>
+        <div id="phases" class="grid two"></div>
+
+        <div class="card" style="margin-top:16px">
+          <h2 style="font-size:15px;margin:0 0 10px">Registrar tempo de estudo</h2>
+          <div class="toolbar">
+            <input class="field" id="studyDate" type="date">
+            <input class="field" id="studyMinutes" type="number" min="1" placeholder="Minutos">
+            <select class="field" id="studyArea">
+              <option>Específicos</option>
+              <option>Complementares</option>
+              <option>Básicos</option>
+              <option>Discursivas</option>
+            </select>
+            <input class="field search" id="studyNote" placeholder="O que estudou?">
+            <button class="btn primary" onclick="addStudy()">Registrar</button>
+          </div>
+          <div id="studyLog"></div>
+        </div>
+      </section>
+
+      <footer class="small muted" style="padding:10px 0 6px;text-align:center">
+        SEEDF Studio · Dados armazenados localmente neste navegador. Exporte backups periodicamente.
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    const topics = [
+      ["Básicos", "Língua Portuguesa", [
+        ["Compreensão e interpretação de textos", "Leitura de gêneros variados, identificação de informações explícitas e inferências, finalidade e efeitos de sentido."],
+        ["Tipos e gêneros textuais", "Reconhecimento das características, organização e função social de diferentes tipos e gêneros."],
+        ["Ortografia oficial, acentuação e hífen", "Aplicação das regras oficiais de grafia, acentuação gráfica e emprego do hífen."],
+        ["Coesão e coerência textual", "Relações de sentido, continuidade temática, referenciação, substituição, repetição e conectores."],
+        ["Tempos e modos verbais", "Emprego de formas verbais na construção de sentido e na articulação temporal do texto."],
+        ["Estrutura morfossintática do período", "Classes de palavras, relações sintáticas e organização dos períodos conforme o conteúdo do edital."],
+        ["Pontuação e relações sintáticas", "Emprego dos sinais de pontuação e seus efeitos na estrutura e no sentido do enunciado."],
+        ["Concordância, regência e crase", "Relações de concordância nominal e verbal, regência e uso do acento indicativo de crase."],
+        ["Reescrita e equivalência de estruturas", "Reformulação de frases e trechos preservando correção gramatical e sentido."]
+      ]],
+      ["Básicos", "Distrito Federal e RIDE", [
+        ["Formação histórica do Distrito Federal", "Processo de interiorização, construção de Brasília e formação territorial do DF."],
+        ["Aspectos geográficos e ambientais", "Território, clima, relevo, hidrografia, biomas e características ambientais do DF e entorno."],
+        ["Aspectos sociais, políticos e econômicos", "Organização social, dinâmica econômica, políticas públicas e organização político-administrativa."],
+        ["Região Integrada de Desenvolvimento do DF e Entorno", "Composição, finalidade, integração regional e desafios socioeconômicos."]
+      ]],
+      ["Básicos", "Legislação e políticas públicas", [
+        ["Lei Orgânica do Distrito Federal", "Organização do DF, princípios, competências e dispositivos previstos no conteúdo programático."],
+        ["LC nº 840/2011", "Regime jurídico dos servidores públicos civis do DF: direitos, deveres, responsabilidades e processo disciplinar, conforme o edital."],
+        ["Lei Maria da Penha", "Medidas de prevenção e enfrentamento à violência doméstica e familiar contra a mulher."],
+        ["Políticas para mulheres", "Políticas públicas, promoção de direitos, prevenção da violência e igualdade."],
+        ["Decreto nº 44.918/2023", "Estudar o objeto, os dispositivos e as disposições expressamente indicadas no edital."],
+        ["Primeiros socorros", "Noções e procedimentos previstos no conteúdo programático para o ambiente escolar."],
+        ["SEI-USAR 4.0", "Noções de utilização do Sistema Eletrônico de Informações, versão 4.0, conforme manual indicado."],
+        ["Lei Distrital nº 5.105/2013", "Normas da carreira Magistério Público: capítulos I, II e III."],
+        ["Resolução CEDF nº 2/2023 — títulos IV, V e VIII", "Normas da organização da Educação Básica e do sistema de ensino, nos títulos indicados para o Magistério."],
+        ["DCNs Gerais da Educação Básica", "Resolução CNE/CEB nº 4/2010: princípios e organização geral."],
+        ["DCNs da Educação Infantil", "Resolução CNE/CEB nº 5/2009: concepção, organização e práticas."],
+        ["DCNs do Ensino Fundamental", "Resolução CNE/CEB nº 7/2010: organização curricular e princípios."],
+        ["DCNs do Ensino Médio", "Resolução CNE/CEB nº 2/2024 e alterações."],
+        ["Diretrizes Operacionais da EJA", "Resolução CNE/CEB nº 3/2025, alteração pela Resolução nº 6/2025 e demais alterações."]
+      ]],
+      ["Complementares", "Educação Especial na perspectiva inclusiva", [
+        ["Trajetória histórica da Educação Especial", "Exclusão, segregação, integração e inclusão; mudanças de paradigmas e seus efeitos na escola."],
+        ["Educação inclusiva como direito", "Educação inclusiva como direito humano e responsabilidade institucional."],
+        ["Modalidade transversal", "Educação Especial transversal aos níveis, etapas e modalidades de educação e ensino."],
+        ["Equidade e respeito às diferenças", "Igualdade de oportunidades, equidade, diversidade e enfrentamento das barreiras."],
+        ["Acesso, permanência, participação e aprendizagem", "Condições para participação plena e aprendizagem dos estudantes."],
+        ["Declaração de Salamanca", "Contribuições para os princípios inclusivos e escolarização atenta às necessidades individuais."],
+        ["Capacitismo e discriminação", "Identificação e enfrentamento de práticas capacitistas e excludentes no ambiente educacional."],
+        ["Público da Educação Especial", "Estudantes com deficiência, transtorno do espectro autista e altas habilidades/superdotação."],
+        ["Deficiências e acessibilidade", "Noções de deficiência física, intelectual, visual, auditiva, surdocegueira e múltipla; barreiras e acessibilidade."],
+        ["TEA e necessidades de apoio", "Comunicação, interação, participação e aprendizagem; diversidade de características e apoios."],
+        ["Altas habilidades ou superdotação", "Reconhecimento de potencialidades, manifestações e necessidades educacionais."],
+        ["Dupla excepcionalidade", "Noções e implicações para identificação e atendimento educacional."],
+        ["Distinções conceituais", "Deficiência, dificuldades de aprendizagem, transtornos funcionais específicos e TDAH."],
+        ["AEE e articulação com a classe comum", "Finalidade do atendimento, complementaridade/suplementação e articulação pedagógica."],
+        ["PAEE e PEI", "Planejamento individualizado, objetivos, estratégias, recursos, acompanhamento e avaliação."],
+        ["Barreiras e acessibilidade", "Barreiras arquitetônicas, comunicacionais, atitudinais, tecnológicas e pedagógicas."],
+        ["Desenho Universal para a Aprendizagem", "Princípios de múltiplos meios de engajamento, representação, ação e expressão."],
+        ["Tecnologia assistiva e comunicação", "Recursos, serviços, comunicação alternativa e acessibilidade curricular."],
+        ["Transições e continuidade do percurso", "Transições entre etapas, modalidades, serviços e apoios educacionais."],
+        ["Educação bilíngue de surdos", "Libras, língua portuguesa escrita, organização e direitos educacionais."],
+        ["Legislação inclusiva", "Lei nº 13.146/2015; Decretos nº 12.686/2025 e nº 12.773/2025; Portaria MEC nº 421/2026; Resolução CNE/CEB nº 4/2009; Resolução CEDF nº 3/2023."],
+        ["TEA e direitos educacionais", "Lei nº 12.764/2012 e disposições relativas à proteção dos direitos da pessoa com TEA."],
+        ["Acompanhamento de estudantes", "Lei nº 14.254/2021: acompanhamento integral de educandos com dislexia, TDAH ou outros transtornos de aprendizagem."],
+        ["LGPD na educação", "Lei nº 13.709/2018, nos artigos indicados no edital; tratamento e proteção de dados no contexto escolar."],
+        ["Prevenção ao bullying", "Lei nº 13.185/2015 e ações de prevenção e enfrentamento à intimidação sistemática."],
+        ["Altas habilidades/superdotação — política", "Lei nº 15.436/2026, conforme conteúdo indicado no edital."],
+        ["Direitos humanos e equidade", "Princípios de direitos humanos, igualdade, equidade e valorização das diferenças."],
+        ["Educação antirracista e relações étnico-raciais", "Culturas africanas, afro-brasileiras e indígenas; enfrentamento ao racismo."],
+        ["Educação escolar quilombola e diversidade cultural", "Reconhecimento de identidades, territórios, saberes e práticas culturais."],
+        ["Migração, refúgio e xenofobia", "Acolhimento, direitos, inclusão linguística e enfrentamento à xenofobia."],
+        ["Gênero, LGBTfobia e cultura de paz", "Respeito à diversidade, prevenção de violências e promoção de convivência democrática."]
+      ]],
+      ["Específicos", "Fundamentos legais e políticas educacionais", [
+        ["Constituição Federal — Educação", "Título VIII, Capítulo III, Seção I: arts. 205 a 214 e alterações."],
+        ["LDB — Lei nº 9.394/1996", "Títulos I a IV; Título V, capítulos indicados no edital; Títulos VI a VIII."],
+        ["Estatuto da Criança e do Adolescente", "Dispositivos do Livro I e Livro II expressamente delimitados no edital."],
+        ["Gestão democrática no DF", "Lei Distrital nº 4.751/2012, capítulos I a IV."],
+        ["Lei Brasileira de Inclusão — recorte específico", "Livro I, Título II, Capítulo IV da Lei nº 13.146/2015, conforme delimitação do edital."],
+        ["Resolução CEDF nº 2/2023 — recorte específico", "Títulos I, II, III e VII, nos temas indicados para educação e sistema de ensino do DF."],
+        ["Lei Henry Borel", "Lei nº 14.344/2022: prevenção e enfrentamento da violência doméstica e familiar contra crianças e adolescentes."],
+        ["Plano Nacional de Educação", "Lei nº 15.388/2026: capítulos I a VI e Anexo I."],
+        ["Pacto Nacional pela Recomposição das Aprendizagens", "Decreto Federal nº 12.391/2025 e alterações."]
+      ]],
+      ["Específicos", "Fundamentos e práticas pedagógicas", [
+        ["Educação e sociedade", "Função social da escola pública e tendências pedagógicas na prática escolar."],
+        ["Planejamento do trabalho pedagógico", "Concepções, níveis, planejamento participativo e articulação entre planos da escola, ensino e aula."],
+        ["Projeto político-pedagógico", "Construção coletiva, implementação, acompanhamento e avaliação do PPP."],
+        ["Gestão democrática e participação", "Participação da comunidade escolar e processos de decisão coletiva."],
+        ["Currículo: teoria e prática", "Relações entre currículo proposto e praticado; BNCC e currículo escolar."],
+        ["Interdisciplinaridade e transversalidade", "Articulação entre áreas e temas transversais no trabalho pedagógico."],
+        ["Currículo em Movimento — Pedagogia Histórico-Crítica", "Pressupostos teórico-metodológicos da seção 2.3 indicada no edital."],
+        ["Currículo em Movimento — Psicologia Histórico-Cultural", "Bases teórico-metodológicas e implicações para a prática educativa."],
+        ["Currículo em Movimento — princípios epistemológicos", "Seção 3.1: princípios epistemológicos indicados no edital."],
+        ["Didática e processos de ensino-aprendizagem", "Objetivos, conteúdos, métodos, estratégias e recursos didáticos."],
+        ["Mediação pedagógica e relação professor-estudante", "Interação, intencionalidade, mediação e construção do conhecimento."],
+        ["Avaliação diagnóstica, formativa e somativa", "Funções, instrumentos, critérios e uso pedagógico dos resultados."],
+        ["Recuperação e recomposição das aprendizagens", "Intervenções pedagógicas, acompanhamento e replanejamento."],
+        ["Avaliação da aprendizagem, institucional e em larga escala", "Finalidades, diferenças, articulações e limites dos instrumentos avaliativos."],
+        ["Trabalho pedagógico coletivo", "Coordenação pedagógica, formação continuada e articulação entre profissionais."],
+        ["Compromisso ético do Magistério Público", "Responsabilidade social, ética profissional e compromisso com o direito à educação."],
+        ["Educação integral", "Concepções, organização e implicações pedagógicas."],
+        ["Educação do Campo", "Especificidades, contextualização curricular e realidade dos sujeitos do campo."],
+        ["Educação de Jovens e Adultos", "Concepções, sujeitos, especificidades pedagógicas e organização da EJA."],
+        ["Educação ambiental e sustentabilidade", "Abordagem transversal e relação com a realidade da comunidade escolar."],
+        ["Tecnologias digitais na educação", "Uso pedagógico, leitura crítica das mídias e uso ético/responsável de informações e recursos."]
+      ]],
+      ["Específicos", "Aprendizagem, desenvolvimento e teorias", [
+        ["Piaget", "Desenvolvimento cognitivo, estágios, assimilação, acomodação e construção do conhecimento."],
+        ["Vygotsky", "Mediação, linguagem, interação social, zona de desenvolvimento proximal e aprendizagem."],
+        ["Wallon", "Desenvolvimento integrado, afetividade, movimento e cognição."],
+        ["Gardner", "Teoria das inteligências múltiplas e implicações para práticas pedagógicas."],
+        ["Relações entre desenvolvimento e aprendizagem", "Como diferentes concepções explicam o papel do ensino, da interação e da mediação."]
+      ]],
+      ["Específicos", "Educação Infantil", [
+        ["Educar e cuidar", "Indissociabilidade entre cuidado e educação na primeira infância."],
+        ["Interações e brincadeiras", "Eixos estruturantes das práticas pedagógicas na Educação Infantil."],
+        ["Tempos, espaços e materiais", "Organização de ambientes, rotinas e experiências para crianças."],
+        ["Documentação pedagógica", "Observação, registros, portfólios e acompanhamento dos processos infantis."],
+        ["Transições na Educação Infantil", "Acolhimento e continuidade entre casa, creche, pré-escola e Ensino Fundamental."]
+      ]],
+      ["Específicos", "Alfabetização e linguagem", [
+        ["Alfabetização e letramento", "Distinções, relações e práticas sociais de leitura e escrita."],
+        ["Sistema de escrita alfabética", "Princípios do sistema, hipóteses de escrita e apropriação do funcionamento alfabético."],
+        ["Consciência fonológica e relações grafofônicas", "Relações entre sons e grafias e reflexão sobre unidades sonoras da língua."],
+        ["Oralidade", "Escuta, fala, gêneros orais e situações de interação."],
+        ["Leitura", "Fluência, compreensão, estratégias leitoras e formação do leitor."],
+        ["Produção textual", "Planejamento, textualização, revisão, reescrita e circulação de textos."],
+        ["Análise linguística e semiótica", "Reflexão sobre usos da língua e recursos linguísticos em contextos de comunicação."]
+      ]],
+      ["Específicos", "Matemática nos anos iniciais", [
+        ["Sistema de numeração", "Princípios do sistema decimal, valor posicional, composição e decomposição."],
+        ["Operações fundamentais", "Significados, estratégias de cálculo, propriedades e resolução de situações-problema."],
+        ["Números racionais e frações", "Representações, equivalência, comparação e significados de fração."],
+        ["Resolução de problemas", "Estratégias, interpretação, argumentação e validação de resultados."],
+        ["Geometria", "Figuras, propriedades, localização, deslocamento e relações espaciais."],
+        ["Grandezas e medidas", "Comprimento, massa, capacidade, tempo, área e sistemas de medida."],
+        ["Probabilidade e estatística", "Leitura e produção de tabelas e gráficos, eventos e análise de dados."]
+      ]],
+      ["Específicos", "Demais áreas e políticas da SEEDF", [
+        ["Ciências da Natureza nos anos iniciais", "Conhecimentos científicos, investigação, observação e relações entre ciência, tecnologia e sociedade."],
+        ["História nos anos iniciais", "Tempo histórico, memória, sujeitos, fontes e diversidade de experiências."],
+        ["Geografia nos anos iniciais", "Espaço geográfico, lugar, paisagem, território e relações socioespaciais."],
+        ["BNCC — Educação Infantil", "Direitos de aprendizagem, campos de experiências e organização curricular."],
+        ["BNCC — Ensino Fundamental", "Competências, habilidades, áreas do conhecimento e progressão das aprendizagens."],
+        ["Programa de Educação Precoce da SEEDF", "Finalidades, público, organização e atuação pedagógica no atendimento precoce."],
+        ["Estratégia de Matrícula 2026", "Regras e organização da oferta de vagas na rede, conforme documento indicado."],
+        ["Compromisso Nacional Criança Alfabetizada", "Objetivos, eixos e estratégias de garantia da alfabetização."],
+        ["Lei nº 15.247/2025 e Indicador Criança Alfabetizada", "Estudar dispositivos, objetivos e uso do indicador conforme edital."],
+        ["Organização dos atendimentos educacionais da SEEDF", "Etapas, modalidades, serviços e organização da oferta educacional na rede."]
+      ]]
+    ];
+
+    // --- CONFIGURAÇÃO SUPABASE (ISOLADA PARA SEEDF PEDAGOGIA) ---
+    const SUPABASE_URL = "https://deopetucqtgezmpedskj.supabase.co";
+    const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRlb3BldHVjcXRnZXptcGVkc2tqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc5Mzk2MDYsImV4cCI6MjExMzUxNTYwNn0.LIh6CazZrvp6cse_56jpojYTT3Vs8X548CyzOt-Nng4";
+    const TABLE_NAME = "seedf_pedagogia_estado";
+    const ESTADO_ID = "seedf_pedagogia_v1";
+    const LOCAL_KEY = "seedfPedState";
+
+    let db = null;
+    try {
+      if (window.supabase) {
+        db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+      }
+    } catch (err) {
+      console.warn("Supabase não inicializado:", err);
+    }
+
+    let state = JSON.parse(localStorage.getItem(LOCAL_KEY) || "{}");
+    let nuvemPronta = false;
+    let syncTimer = null;
+
+    function normalizarEstado(obj) {
+      obj = obj && typeof obj === "object" ? obj : {};
+      obj.topicStatus ||= {};
+      obj.questions ||= [];
+      obj.answers ||= {};
+      obj.reviews ||= [];
+      obj.sims ||= [];
+      obj.study ||= [];
+      return obj;
+    }
+
+    state = normalizarEstado(state);
+
+    function setSyncStatus(texto) {
+      const meta = document.querySelector(".side-meta");
+      if (meta) {
+        meta.innerHTML = `Banca: Instituto Quadrix<br>${texto}`;
+      }
+    }
+
+    async function carregarDaNuvem() {
+      if (!db) {
+        nuvemPronta = true;
+        setSyncStatus("Modo local (sem Supabase)");
+        return;
+      }
+      setSyncStatus("Sincronizando...");
+      try {
+        const { data, error } = await db
+          .from(TABLE_NAME)
+          .select("dados, updated_at")
+          .eq("id", ESTADO_ID)
+          .maybeSingle();
+
+        if (error) throw error;
+
+        if (data && data.dados) {
+          state = normalizarEstado(data.dados);
+          localStorage.setItem(LOCAL_KEY, JSON.stringify(state));
+          popularFiltrosQuestoes();
+          renderDashboard();
+          const viewAtiva = document.querySelector(".view.active")?.id;
+          if (viewAtiva === "edital") renderTopics();
+          if (viewAtiva === "questoes") renderQuestions();
+          if (viewAtiva === "revisoes") renderReviews();
+          if (viewAtiva === "simulados") renderSims();
+          if (viewAtiva === "plano") renderPlan();
+          setSyncStatus("Sincronizado na nuvem ✓");
+        } else {
+          setSyncStatus("Nuvem vazia (pronto para salvar)");
+        }
+      } catch (err) {
+        console.error("Erro ao carregar do Supabase:", err);
+        setSyncStatus("Offline · usando cache local");
+      } finally {
+        nuvemPronta = true;
+      }
+    }
+
+    function save() {
+      localStorage.setItem(LOCAL_KEY, JSON.stringify(state));
+      renderDashboard();
+
+      if (!db || !nuvemPronta) return;
+
+      setSyncStatus("Salvando na nuvem...");
+      clearTimeout(syncTimer);
+      syncTimer = setTimeout(async () => {
+        try {
+          const { error } = await db.from(TABLE_NAME).upsert({
+            id: ESTADO_ID,
+            dados: state,
+            updated_at: new Date().toISOString()
+          });
+          if (error) throw error;
+          setSyncStatus("Sincronizado na nuvem ✓");
+        } catch (err) {
+          console.error("Erro ao salvar no Supabase:", err);
+          setSyncStatus("Erro ao sincronizar (salvo local)");
+        }
+      }, 600);
+    }
+
+    const seeded = [
+      ["Básicos", "Língua Portuguesa", "A compreensão de um texto exige considerar informações explícitas e implícitas, além das relações entre suas partes.", "C", "A interpretação envolve localizar informações e construir inferências a partir de pistas textuais e contextuais."],
+      ["Básicos", "Língua Portuguesa", "A substituição de um elemento de referenciação por outro nunca pode alterar a coesão de um texto.", "E", "A substituição inadequada pode romper a referência ou produzir ambiguidade, prejudicando a coesão."],
+      ["Complementares", "Educação inclusiva", "A educação especial é modalidade transversal que deve perpassar níveis, etapas e modalidades de ensino.", "C", "A transversalidade é um dos fundamentos da organização da Educação Especial na perspectiva inclusiva."],
+      ["Complementares", "AEE", "O Atendimento Educacional Especializado substitui a escolarização na classe comum para estudantes público-alvo da Educação Especial.", "E", "O AEE não substitui a escolarização; atua de forma complementar ou suplementar."],
+      ["Complementares", "DUA", "O Desenho Universal para a Aprendizagem propõe diversificar formas de engajamento, representação e ação/expressão.", "C", "Os princípios do DUA buscam reduzir barreiras e ampliar oportunidades de aprendizagem."],
+      ["Específicos", "Avaliação", "A avaliação formativa permite acompanhar processos e reorientar o planejamento e as intervenções pedagógicas.", "C", "A avaliação formativa informa decisões durante o processo de ensino e aprendizagem."],
+      ["Específicos", "PPP", "O projeto político-pedagógico deve ser construído coletivamente e acompanhado em sua implementação e avaliação.", "C", "O PPP expressa intencionalidade coletiva e requer participação e acompanhamento."],
+      ["Específicos", "Vygotsky", "Na perspectiva histórico-cultural, a aprendizagem e o desenvolvimento são processos isolados das interações sociais.", "E", "A interação social e a mediação cultural são centrais na perspectiva histórico-cultural."],
+      ["Específicos", "Educação Infantil", "Na Educação Infantil, interações e brincadeiras constituem eixos estruturantes das práticas pedagógicas.", "C", "As DCNEI estabelecem interações e brincadeiras como eixos das práticas pedagógicas."],
+      ["Específicos", "Alfabetização", "Alfabetização e letramento são conceitos idênticos e podem ser utilizados como sinônimos sem distinção.", "E", "São conceitos distintos e relacionados: apropriação do sistema de escrita e participação em práticas sociais de leitura e escrita."],
+      ["Específicos", "Matemática", "O ensino de frações nos anos iniciais pode explorar diferentes significados e representações dos números racionais.", "C", "A compreensão envolve diferentes representações e significados, não apenas procedimentos operatórios."],
+      ["Específicos", "Planejamento", "O planejamento pedagógico deve permanecer imutável após sua elaboração, independentemente dos resultados da avaliação.", "E", "O planejamento é flexível e deve ser reorientado com base na avaliação e nas necessidades dos estudantes."]
+    ].map((x, i) => ({ id: "seed" + i, area: x[0], topic: x[1], text: x[2], answer: x[3], explain: x[4], source: "Questão demonstrativa" }));
+
+    function allTopics() { return topics.flatMap(([area, group, items]) => items.map((it, i) => ({ id: area + "|" + group + "|" + i, area, group, name: it[0], desc: it[1] }))) }
+    function pct(n, d) { return d ? Math.round(n / d * 100) : 0 }
+    function counts() { let t = allTopics(), done = t.filter(x => state.topicStatus[x.id] === "Concluído").length; return { t, done } }
+    function today() { return new Date().toISOString().slice(0, 10) }
+    function esc(s) { return s.replaceAll("\\", "\\\\").replaceAll("'", "\\'") }
+
+    let externalQuestions = [];
+
+    // Única função questionPool() — agora inclui externalQuestions (questoes.json)
+    function questionPool() {
+      const map = new Map();
+      [...seeded, ...externalQuestions, ...state.questions].forEach(q => {
+        map.set(q.id, q);
+      });
+      return Array.from(map.values());
+    }
+
+    async function carregarQuestoesJSON() {
+      try {
+        const res = await fetch(`./questoes.json?v=${Date.now()}`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+        const data = await res.json();
+        if (!Array.isArray(data)) return;
+
+        externalQuestions = data.map((item, idx) => ({
+          id: item.id || `ext-${idx}`,
+          area: item.area || "Específicos",
+          topic: item.topic || "Geral",
+          text: (item.text || "").trim(),
+          answer: String(item.answer || "").toUpperCase() === "C" ? "C" : "E",
+          explain: item.explain || "Sem comentário cadastrado.",
+          source: item.source || "Banco JSON"
+        }));
+
+        popularFiltrosQuestoes();
+        renderDashboard();
+        const viewAtiva = document.querySelector(".view.active")?.id;
+        if (viewAtiva === "questoes") renderQuestions();
+      } catch (err) {
+        console.warn("Não foi possível carregar questoes.json automaticamente:", err);
+      }
+    }
+
+    function popularFiltrosQuestoes() {
+      const selArea = document.getElementById("qArea");
+      const selTopic = document.getElementById("qTopic");
+      if (!selArea || !selTopic) return;
+
+      const areaAtual = selArea.value || "all";
+      const pool = questionPool();
+
+      const areas = [...new Set(pool.map(q => q.area).filter(Boolean))].sort((a, b) => a.localeCompare(b, "pt-BR"));
+      selArea.innerHTML = `<option value="all">Todas as áreas</option>` +
+        areas.map(a => `<option value="${a}" ${a === areaAtual ? "selected" : ""}>${a}</option>`).join("");
+
+      popularTopicosQuestoes(selArea.value, true);
+    }
+
+    function popularTopicosQuestoes(areaSelecionada, preservarAtual = false) {
+      const selTopic = document.getElementById("qTopic");
+      if (!selTopic) return;
+
+      const topicoAtual = preservarAtual ? (selTopic.value || "all") : "all";
+      const pool = questionPool().filter(q => areaSelecionada === "all" || q.area === areaSelecionada);
+      const topicos = [...new Set(pool.map(q => q.topic).filter(Boolean))].sort((a, b) => a.localeCompare(b, "pt-BR"));
+
+      const existe = topicos.includes(topicoAtual);
+      selTopic.innerHTML = `<option value="all">Todos os tópicos</option>` +
+        topicos.map(t => `<option value="${t}" ${existe && t === topicoAtual ? "selected" : ""}>${t}</option>`).join("");
+    }
+
+    function onQuestionAreaChange() {
+      const area = document.getElementById("qArea").value;
+      popularTopicosQuestoes(area, false);
+      renderQuestions();
+    }
+
+    function limparFiltrosQuestoes() {
+      document.getElementById("qArea").value = "all";
+      popularTopicosQuestoes("all", false);
+      document.getElementById("qSearch").value = "";
+      renderQuestions();
+    }
+
+    function showView(id) {
+      document.querySelectorAll(".view").forEach(x => x.classList.toggle("active", x.id === id));
+      document.querySelectorAll(".nav button").forEach(x => x.classList.toggle("active", x.dataset.view === id));
+      document.getElementById("pageTitle").textContent = ({
+        dashboard: "Visão geral",
+        edital: "Checklist do edital",
+        questoes: "Banco de questões",
+        simulados: "Simulados",
+        revisoes: "Revisões",
+        plano: "Plano de estudos"
+      })[id];
+      if (id === "edital") renderTopics();
+      if (id === "questoes") { popularFiltrosQuestoes(); renderQuestions(); }
+      if (id === "revisoes") renderReviews();
+      if (id === "simulados") renderSims();
+      if (id === "plano") renderPlan();
+    }
+    document.getElementById("nav").addEventListener("click", e => { let b = e.target.closest("button[data-view]"); if (b) showView(b.dataset.view) });
+
+    function handleGlobalSearch(val) {
+      const q = val.trim();
+      if (!q) return;
+      showView('edital');
+      const inp = document.getElementById('topicSearch');
+      if (inp) { inp.value = q; renderTopics(); }
+    }
+    function jumpArea(area) {
+      showView('edital');
+      const sel = document.getElementById('areaFilter');
+      if (sel) { sel.value = area; renderTopics(); }
+    }
+
+    function renderGrowthChart() {
+      const { t } = counts();
+      const areas = ["Básicos", "Complementares", "Específicos"];
+      const vals = areas.map(a => {
+        const ar = t.filter(x => x.area === a);
+        const d = ar.filter(x => state.topicStatus[x.id] === "Concluído").length;
+        return pct(d, ar.length);
+      });
+      const avg = Math.round((vals[0] + vals[1] + vals[2]) / 3);
+      const pts = [
+        { x: 35, y: 125 - Math.max(8, vals[0]) * 0.95, label: "Básicos", val: vals[0] },
+        { x: 165, y: 125 - Math.max(8, vals[1]) * 0.95, label: "Compl.", val: vals[1] },
+        { x: 295, y: 125 - Math.max(8, vals[2]) * 0.95, label: "Espec.", val: vals[2] },
+        { x: 420, y: 125 - Math.max(10, avg) * 0.95, label: "Geral", val: avg }
+      ];
+      const line = pts.map((p, i) => (i === 0 ? "M" : "L") + ` ${p.x} ${p.y}`).join(" ");
+      const areaPath = `${line} L ${pts[pts.length - 1].x} 130 L ${pts[0].x} 130 Z`;
+      document.getElementById("growthChart").innerHTML = `
+    <svg viewBox="0 0 460 155" width="100%" height="100%">
+      <defs>
+        <linearGradient id="gGreen" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#25CD25" stop-opacity="0.30"/>
+          <stop offset="100%" stop-color="#25CD25" stop-opacity="0.02"/>
+        </linearGradient>
+      </defs>
+      <line x1="20" y1="30" x2="440" y2="30" stroke="#EFEFEB" stroke-width="1"/>
+      <line x1="20" y1="65" x2="440" y2="65" stroke="#EFEFEB" stroke-width="1"/>
+      <line x1="20" y1="100" x2="440" y2="100" stroke="#EFEFEB" stroke-width="1"/>
+      <line x1="20" y1="130" x2="440" y2="130" stroke="#E5E5DF" stroke-width="1"/>
+      <path d="${areaPath}" fill="url(#gGreen)"/>
+      <path d="${line}" fill="none" stroke="#25CD25" stroke-width="2.5" stroke-dasharray="4 3" stroke-linecap="round" stroke-linejoin="round"/>
+      ${pts.map(p => `
+        <circle cx="${p.x}" cy="${p.y}" r="4.5" fill="#fff" stroke="#25CD25" stroke-width="2.5"/>
+        <text x="${p.x}" y="${p.y - 10}" text-anchor="middle" font-size="11" font-weight="700" fill="#131313">${p.val}%</text>
+        <text x="${p.x}" y="148" text-anchor="middle" font-size="11" fill="#7D7D7D">${p.label}</text>
+      `).join("")}
+    </svg>
+  `;
+    }
+
+    function renderDashboard() {
+      let { t, done } = counts();
+      let q = questionPool();
+      let answered = Object.keys(state.answers).length;
+      let correct = Object.entries(state.answers).filter(([id, a]) => { let z = q.find(x => x.id === id); return z && z.answer === a }).length;
+      let acc = answered ? Math.round(correct / answered * 100) : 0;
+      let hrs = state.study.reduce((s, x) => s + x.minutes, 0) / 60;
+      let pending = state.reviews.filter(x => !x.done && x.date <= today()).length;
+
+      document.getElementById("overallPct").textContent = pct(done, t.length) + "%";
+      document.getElementById("topicCount").textContent = done + " de " + t.length + " tópicos concluídos";
+      document.getElementById("hoursTotal").textContent = hrs.toFixed(1) + "h";
+      document.getElementById("answeredTotal").textContent = answered + (answered === 1 ? " questão" : " questões");
+      document.getElementById("accuracyPct").textContent = acc + "%";
+      document.getElementById("pendingReviews").textContent = pending;
+      document.getElementById("reviewBadge").textContent = pending + " pendentes";
+
+      const gaugeOffset = 251.3 * (1 - acc / 100);
+      document.getElementById("gaugeArc").setAttribute("stroke-dashoffset", gaugeOffset.toFixed(1));
+
+      document.getElementById("areaBars").innerHTML = ["Específicos", "Complementares", "Básicos"].map(a => {
+        let ar = t.filter(x => x.area === a), d = ar.filter(x => state.topicStatus[x.id] === "Concluído").length, p = pct(d, ar.length);
+        return `<div class="amber-bar-item"><div class="amber-bar-track"><div class="amber-bar-fill" style="width:${Math.max(18, p)}%"><span class="amber-bar-label">${a}</span></div><span class="amber-bar-pct">${p}%</span></div></div>`;
+      }).join("");
+
+      renderGrowthChart();
+
+      let obj = new Date("2027-05-16T12:00:00"), dis = new Date("2027-08-01T12:00:00"), now = new Date();
+      let days = d => Math.ceil((d - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 86400000);
+      document.getElementById("daysObjective").textContent = days(obj) >= 0 ? days(obj) + "d" : "Ok";
+      document.getElementById("daysDiscursive").textContent = days(dis) >= 0 ? days(dis) + "d" : "Ok";
+
+      let wdIdx = new Date().getDay();
+      let wdShort = ["D", "S", "T", "Q", "Q", "S", "S"];
+      document.getElementById("weekDots").innerHTML = wdShort.map((lbl, i) => {
+        let cls = i === wdIdx ? "active" : (i === 0 ? "rest" : "");
+        return `<div class="day-dot ${cls}" title="${["Domingo", "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado"][i]}">${lbl}</div>`;
+      }).join("");
+
+      let weekday = ["Domingo", "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado"][wdIdx];
+      let map = {
+        "Segunda": ["Conhecimentos específicos", "35 min teoria + 15 min questões + 10 min revisão"],
+        "Terça": ["Conhecimentos complementares", "Educação inclusiva e legislação"],
+        "Quarta": ["Conhecimentos específicos", "Alfabetização, desenvolvimento ou currículo"],
+        "Quinta": ["Conhecimentos básicos", "Português, legislação do DF ou normas"],
+        "Sexta": ["Conhecimentos específicos", "Conteúdo + questões C/E"],
+        "Sábado": ["Revisão e discursiva", "Revisão espaçada + redação ou estudo de caso"],
+        "Domingo": ["Descanso", "Pausa e planejamento da próxima semana"]
+      };
+      let a = map[weekday];
+      document.getElementById("todayTasks").innerHTML = `
+    <div class="list-row highlight">
+      <input type="checkbox" class="row-check">
+      <div class="row-main"><div class="row-title">${weekday}: ${a[0]}</div><div class="row-sub">${a[1]}</div></div>
+      <div class="row-actions"><span>★</span></div>
+    </div>
+    <div class="list-row">
+      <input type="checkbox" class="row-check">
+      <div class="row-main"><div class="row-title">Revisão ativa</div><div class="row-sub">Recupere sem consultar os pontos estudados recentemente</div></div>
+    </div>
+    <div class="list-row">
+      <input type="checkbox" class="row-check">
+      <div class="row-main"><div class="row-title">Registrar desempenho</div><div class="row-sub">Atualize o checklist e cadastre erros ou revisões</div></div>
+    </div>
+  `;
+
+      let sims = state.sims;
+      if (sims.length) {
+        let s = sims[0];
+        document.getElementById("simSummary").innerHTML = `Último simulado (${s.date}): <b>${s.score} pts</b> · ${s.correct} acertos, ${s.wrong} erros, ${s.blank} em branco`;
+      } else {
+        document.getElementById("simSummary").textContent = "Nenhum simulado concluído ainda.";
+      }
+    }
+
+    function renderTopics() {
+      let search = (document.getElementById("topicSearch")?.value || "").toLowerCase();
+      let area = document.getElementById("areaFilter")?.value || "all";
+      let status = document.getElementById("statusFilter")?.value || "all";
+      let groups = {};
+      allTopics().filter(t => (area === "all" || t.area === area) && (status === "all" || (state.topicStatus[t.id] || "Não iniciado") === status) && (`${t.name} ${t.desc} ${t.group}`).toLowerCase().includes(search)).forEach(t => (groups[t.area + "|" + t.group] ||= []).push(t));
+      let html = "";
+      for (let [key, items] of Object.entries(groups)) {
+        let [a, g] = key.split("|"), done = items.filter(t => state.topicStatus[t.id] === "Concluído").length;
+        html += `<div class="card topic-group"><div class="topic-title"><span>${a} · ${g}</span><span class="pill amber">${done}/${items.length}</span></div><div class="topic-list">${items.map(t => { let s = state.topicStatus[t.id] || "Não iniciado"; return `<div class="topic ${s === "Concluído" ? "done" : ""}"><input type="checkbox" ${s === "Concluído" ? "checked" : ""} onchange="setTopic('${esc(t.id)}',this.checked?'Concluído':'Estudando')"><div><div class="topic-name">${t.name}</div><div class="topic-desc">${t.desc}</div></div><select onchange="setTopic('${esc(t.id)}',this.value)">${["Não iniciado", "Estudando", "Revisar", "Concluído"].map(v => `<option ${s === v ? "selected" : ""}>${v}</option>`).join("")}</select></div>` }).join("")}</div></div>`;
+      }
+      document.getElementById("topicsContainer").innerHTML = html || '<div class="card empty">Nenhum tópico encontrado.</div>';
+    }
+
+    function setTopic(id, status) {
+      let prev = state.topicStatus[id];
+      state.topicStatus[id] = status;
+      if (status === "Estudando" && prev !== "Estudando") {
+        let title = id.split("|").slice(1).join(" · ");
+        [1, 7, 30].forEach(n => {
+          let d = new Date(); d.setDate(d.getDate() + n);
+          state.reviews.push({ id: Date.now() + "-" + n + "-" + Math.random(), topic: title, date: d.toISOString().slice(0, 10), note: "Revisão espaçada automática D+" + n, done: false });
+        });
+      }
+      save(); renderTopics(); renderReviews();
+    }
+
+    function renderQuestions() {
+      let a = document.getElementById("qArea")?.value || "all";
+      let t = document.getElementById("qTopic")?.value || "all";
+      let s = (document.getElementById("qSearch")?.value || "").toLowerCase();
+      let q = questionPool().filter(x =>
+        (a === "all" || x.area === a) &&
+        (t === "all" || x.topic === t) &&
+        (`${x.text} ${x.topic} ${x.area}`).toLowerCase().includes(s)
+      );
+      document.getElementById("questionCount").textContent = q.length + " itens";
+      document.getElementById("questionList").innerHTML = q.map((x, i) => `
+    <div class="question">
+      <div class="qmeta"><span class="pill">${x.area}</span><span class="pill amber">${x.topic}</span><span class="pill">${x.source || "Banco pessoal"}</span></div>
+      <div class="qtext">${i + 1}. ${x.text}</div>
+      <div class="qopts">
+        <button class="${state.answers[x.id] === "C" ? "selected" : ""}" onclick="answerQ('${x.id}','C')">Certo</button>
+        <button class="${state.answers[x.id] === "E" ? "selected" : ""}" onclick="answerQ('${x.id}','E')">Errado</button>
+      </div>
+      ${state.answers[x.id] ? `<div class="feedback ${state.answers[x.id] === x.answer ? "ok" : "no"}"><b>${state.answers[x.id] === x.answer ? "Correto" : "Incorreto"}.</b> Gabarito: ${x.answer === "C" ? "Certo" : "Errado"}. ${x.explain}</div>` : ""}
+    </div>`).join("") || '<div class="empty">Nenhuma questão encontrada para esse filtro.</div>';
+    }
+    function answerQ(id, a) { state.answers[id] = a; save(); renderQuestions() }
+    function addQuestion() {
+      let textv = document.getElementById("newQText").value.trim();
+      if (!textv) return alert("Digite o enunciado.");
+      state.questions.push({
+        id: "q" + Date.now(), text: textv,
+        area: document.getElementById("newQArea").value,
+        topic: document.getElementById("newQTopic").value || "Sem tópico",
+        answer: document.getElementById("newQAnswer").value,
+        explain: document.getElementById("newQExplain").value || "Sem comentário cadastrado.",
+        source: "Questão pessoal"
+      });
+      ["newQText", "newQTopic", "newQExplain"].forEach(id => document.getElementById(id).value = "");
+      save();
+      popularFiltrosQuestoes();
+      renderQuestions();
+    }
+
+    let activeQuiz = null;
+    function startSim() {
+      let a = document.getElementById("simArea").value, n = +document.getElementById("simQty").value;
+      let pool = questionPool().filter(x => a === "all" || x.area === a);
+      if (!pool.length) return alert("Não há questões cadastradas para esse filtro.");
+      let arr = [...pool].sort(() => Math.random() - .5).slice(0, Math.min(n, pool.length));
+      activeQuiz = { items: arr, index: 0, answers: {}, started: new Date() };
+      renderQuiz();
+    }
+    function renderQuiz() {
+      let q = activeQuiz; if (!q) return;
+      let x = q.items[q.index], ans = q.answers[x.id];
+      document.getElementById("quizArea").innerHTML = `
+    <div class="card quizbox">
+      <div class="quiztop"><span class="pill amber">Simulado em andamento</span><span class="small muted">Item ${q.index + 1} de ${q.items.length}</span></div>
+      <div class="progress"><span style="width:${(q.index + 1) / q.items.length * 100}%"></span></div>
+      <div class="qmeta" style="margin-top:16px"><span class="pill">${x.area}</span><span class="pill">${x.topic}</span></div>
+      <div class="quizquestion">${x.text}</div>
+      <div class="quizanswer">
+        <button onclick="quizAnswer('C')" style="${ans === 'C' ? 'border-color:var(--accent);background:var(--accent-soft);color:var(--accent-text)' : ''}">CERTO</button>
+        <button onclick="quizAnswer('E')" style="${ans === 'E' ? 'border-color:var(--accent);background:var(--accent-soft);color:var(--accent-text)' : ''}">ERRADO</button>
+        <button onclick="quizAnswer('')" style="${ans === '' ? 'border-color:var(--accent);background:var(--accent-soft);color:var(--accent-text)' : ''}">EM BRANCO</button>
+      </div>
+      <div class="actions" style="justify-content:space-between;margin-top:18px">
+        <button class="btn" onclick="quizMove(-1)" ${q.index === 0 ? "disabled" : ""}>Anterior</button>
+        <button class="btn primary" onclick="quizMove(1)">${q.index === q.items.length - 1 ? "Finalizar" : "Próxima"}</button>
+      </div>
+    </div>`;
+    }
+    function quizAnswer(a) { let q = activeQuiz, x = q.items[q.index]; q.answers[x.id] = a; renderQuiz() }
+    function quizMove(d) { let q = activeQuiz; if (d === 1 && q.index === q.items.length - 1) { finishSim(); return } q.index = Math.max(0, Math.min(q.items.length - 1, q.index + d)); renderQuiz() }
+    function finishSim() {
+      let q = activeQuiz, c = 0, w = 0, b = 0;
+      for (let x of q.items) { let a = q.answers[x.id] || ""; if (!a) b++; else if (a === x.answer) c++; else w++ }
+      let rec = { date: today(), total: q.items.length, correct: c, wrong: w, blank: b, score: c - w, area: "Misto" };
+      state.sims.unshift(rec); activeQuiz = null;
+      document.getElementById("quizArea").innerHTML = `
+    <div class="card quizbox">
+      <h2 style="margin-top:0">Resultado do simulado</h2>
+      <div class="grid three">
+        <div><div class="kpi-value">${rec.score}</div><div class="small muted">Nota líquida</div></div>
+        <div><div class="kpi-value">${c}</div><div class="small muted">Acertos</div></div>
+        <div><div class="kpi-value">${w}</div><div class="small muted">Erros · ${b} em branco</div></div>
+      </div>
+      <p class="small muted" style="margin-top:14px">Pontuação: +1 por acerto, −1 por erro e 0 em branco. Revise cada item incorreto e registre o tópico no caderno de erros.</p>
+      <button class="btn primary" onclick="renderSims()">Ver histórico</button>
+    </div>`;
+      save(); renderSims();
+    }
+    function renderSims() {
+      document.getElementById("simHistory").innerHTML = state.sims.length ?
+        `<div class="table-wrap"><table class="table"><thead><tr><th>Data</th><th>Itens</th><th>Acertos</th><th>Erros</th><th>Em branco</th><th>Nota líquida</th></tr></thead><tbody>${state.sims.map(s => `<tr><td>${s.date}</td><td>${s.total}</td><td>${s.correct}</td><td>${s.wrong}</td><td>${s.blank}</td><td><b>${s.score}</b></td></tr>`).join("")}</tbody></table></div>` :
+        '<div class="empty">Nenhum simulado realizado.</div>';
+    }
+
+    function renderReviews() {
+      let arr = [...state.reviews].sort((a, b) => a.date.localeCompare(b.date));
+      document.getElementById("reviewBadge").textContent = arr.filter(x => !x.done && x.date <= today()).length + " pendentes";
+      document.getElementById("reviewList").innerHTML = arr.length ? arr.map(x => `
+    <div class="review-item">
+      <div><b>${x.topic}</b><div class="small muted">${x.date} · ${x.note || ""}</div></div>
+      <div class="actions">
+        <span class="pill ${x.done ? "green" : x.date <= today() ? "amber" : ""}">${x.done ? "Concluída" : x.date <= today() ? "Pendente" : "Agendada"}</span>
+        <button class="btn" onclick="toggleReview('${x.id}')">${x.done ? "Reabrir" : "Concluir"}</button>
+      </div>
+    </div>`).join("") :
+        '<div class="empty">Nenhuma revisão agendada. Ao marcar um tópico como “Estudando”, o sistema sugere D+1, D+7 e D+30.</div>';
+    }
+    function toggleReview(id) { let x = state.reviews.find(x => x.id === id); if (x) x.done = !x.done; save(); renderReviews() }
+    function addReview() {
+      let topic = document.getElementById("reviewTopic").value.trim(), date = document.getElementById("reviewDate").value;
+      if (!topic || !date) return alert("Informe o assunto e a data.");
+      state.reviews.push({ id: "r" + Date.now(), topic, date, note: document.getElementById("reviewNote").value, done: false });
+      document.getElementById("reviewTopic").value = ""; document.getElementById("reviewNote").value = "";
+      save(); renderReviews();
+    }
+
+    function renderPlan() {
+      let days = [
+        ["Segunda", "Específicos", "Fundamentos, teorias da aprendizagem, currículo ou planejamento."],
+        ["Terça", "Complementares", "Educação inclusiva, AEE, legislação e diversidade."],
+        ["Quarta", "Específicos", "Alfabetização, desenvolvimento, Educação Infantil ou Matemática."],
+        ["Quinta", "Básicos", "Português, legislação distrital e normas educacionais."],
+        ["Sexta", "Específicos", "Conteúdo pedagógico + questões C/E."],
+        ["Sábado", "Revisão e discursiva", "Revisão D+1/D+7/D+30 e treino alternado de redação/estudo de caso."],
+        ["Domingo", "Descanso", "Pausa e planejamento da semana."]
+      ];
+      document.getElementById("weeklyPlan").innerHTML = days.map(d => `
+    <div class="list-row" style="padding:8px 4px">
+      <div style="width:76px;font-weight:700;font-size:12px">${d[0]}</div>
+      <div class="row-main"><div class="row-title">${d[1]}</div><div class="row-sub">${d[2]}</div></div>
+    </div>`).join("");
+
+      let phases = [
+        ["22/12/2026–31/01/2027", "Construção da base", "Fundamentos da educação, tendências pedagógicas, Piaget, Vygotsky e Wallon; currículo, BNCC, planejamento, avaliação; inclusão e legislação essencial."],
+        ["Fevereiro/2027", "Alfabetização e inclusão", "Alfabetização, letramento, sistema de escrita alfabética, linguagem, DUA, acessibilidade e legislação inclusiva."],
+        ["Março/2027", "Áreas e legislação", "Matemática, Ciências, História, Geografia, equidade, antirracismo, LGPD e legislação do DF."],
+        ["Abril/2027", "Consolidação objetiva", "BNCC, organização da SEEDF, políticas de alfabetização, revisão cumulativa e simulados."],
+        ["01–15/05/2027", "Reta final objetiva", "Questões C/E, simulados, caderno de erros e revisão dos mínimos por área. Prova objetiva em 16/05."],
+        ["17/05–31/05/2027", "Redação", "Estrutura dissertativo-argumentativa, tese, desenvolvimento, coesão e conclusão."],
+        ["Junho/2027", "Estudos de caso", "Casos sobre alfabetização, aprendizagem, inclusão, Educação Infantil, avaliação e planejamento."],
+        ["01–25/07/2027", "Treino discursivo", "Simulados de redação e estudo de caso com 20–30 linhas e correção por critérios."],
+        ["26–31/07/2027", "Revisão final discursiva", "Estruturas, legislação, repertório pedagógico e treino final. Provas discursivas em 01/08."]
+      ];
+      document.getElementById("phases").innerHTML = phases.map(p => `
+    <div class="card">
+      <span class="pill amber">${p[0]}</span>
+      <h3 style="font-size:14px;margin:10px 0 5px">${p[1]}</h3>
+      <p class="small muted" style="line-height:1.55;margin:0">${p[2]}</p>
+    </div>`).join("");
+      document.getElementById("studyDate").value = today();
+      renderStudy();
+    }
+
+    function addStudy() {
+      let minutes = +document.getElementById("studyMinutes").value;
+      if (!minutes || minutes < 1) return alert("Informe os minutos estudados.");
+      state.study.unshift({ date: document.getElementById("studyDate").value || today(), minutes, area: document.getElementById("studyArea").value, note: document.getElementById("studyNote").value });
+      document.getElementById("studyMinutes").value = ""; document.getElementById("studyNote").value = "";
+      save(); renderStudy();
+    }
+    function renderStudy() {
+      document.getElementById("studyLog").innerHTML = state.study.length ?
+        `<div class="table-wrap"><table class="table"><thead><tr><th>Data</th><th>Tempo</th><th>Área</th><th>Registro</th></tr></thead><tbody>${state.study.slice(0, 20).map(s => `<tr><td>${s.date}</td><td>${s.minutes} min</td><td>${s.area}</td><td>${s.note || "—"}</td></tr>`).join("")}</tbody></table></div>` :
+        '<div class="empty">Nenhum tempo de estudo registrado.</div>';
+    }
+
+    function exportData() {
+      let blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" }), a = document.createElement("a");
+      a.href = URL.createObjectURL(blob); a.download = "backup-estudos-seedf-pedagogia.json"; a.click(); URL.revokeObjectURL(a.href);
+    }
+    function importData(e) {
+      let f = e.target.files[0]; if (!f) return;
+      let r = new FileReader();
+      r.onload = () => { try { let x = JSON.parse(r.result); if (!x || typeof x !== "object") throw 0; state = { ...state, ...x }; save(); popularFiltrosQuestoes(); showView("dashboard"); alert("Backup importado.") } catch (_) { alert("Arquivo de backup inválido.") } };
+      r.readAsText(f);
+    }
+
+    popularFiltrosQuestoes();
+    renderDashboard();
+    carregarQuestoesJSON();
+    carregarDaNuvem();
+  </script>
+</body>
+
+</html>
