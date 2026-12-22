@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Painel de Estudos | SEEDF · Pedagogia</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -37,15 +37,13 @@
 
     html,
     body {
-      height: 100%
-    }
-
-    body {
+      height: 100%;
       margin: 0;
       background: var(--bg);
       font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
       color: var(--ink);
       -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
     }
 
     button,
@@ -117,6 +115,18 @@
       font-size: 11px;
       font-weight: 500;
       margin-top: 2px;
+    }
+
+    .mobile-sync-badge {
+      display: none;
+      margin-left: auto;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--accent-text);
+      background: var(--accent-soft);
+      padding: 4px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
     }
 
     .side-search {
@@ -195,6 +205,10 @@
 
     .nav button.active .ico {
       color: var(--accent-strong);
+    }
+
+    .nav .lbl-short {
+      display: none;
     }
 
     .side-bottom {
@@ -1064,13 +1078,15 @@
     }
 
     .table-wrap {
-      overflow: auto
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
     }
 
     .table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 12px
+      font-size: 12px;
+      min-width: 420px;
     }
 
     .table th {
@@ -1105,33 +1121,78 @@
       color: var(--accent-text)
     }
 
-    @media(max-width:1120px) {
+    /* TABLET / MOBILE */
+    @media(max-width:1024px) {
       .shell {
         grid-template-columns: 1fr;
-        padding: 12px
+        gap: 12px;
+        padding: 10px 10px calc(84px + env(safe-area-inset-bottom));
       }
 
       .side {
         height: auto;
-        position: relative;
-        top: 0;
-        padding: 16px
+        position: static;
+        padding: 12px 14px;
+        border-radius: 16px;
+      }
+
+      .brand {
+        padding: 0;
+      }
+
+      .mobile-sync-badge {
+        display: inline-block;
       }
 
       .side-bottom,
       .side-search {
-        display: none
+        display: none;
       }
 
+      /* Menu fixo no rodapé estilo App */
       .nav {
-        display: flex;
-        overflow: auto;
-        gap: 6px
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 999;
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-top: 1px solid var(--line);
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 2px;
+        padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+        box-shadow: 0 -4px 20px rgba(19, 19, 19, .06);
       }
 
       .nav button {
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 3px;
+        padding: 7px 2px;
+        border-radius: 12px;
+        text-align: center;
+        font-size: 10px;
+      }
+
+      .nav .ico {
+        font-size: 16px;
+        line-height: 1;
+      }
+
+      .nav .lbl-full {
+        display: none;
+      }
+
+      .nav .lbl-short {
+        display: block;
         white-space: nowrap;
-        padding: 9px 14px
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 100%;
       }
 
       .stats-top,
@@ -1139,38 +1200,148 @@
       .bot-grid,
       .two,
       .three {
-        grid-template-columns: 1fr
+        grid-template-columns: 1fr;
       }
     }
 
     @media(max-width:640px) {
       .topbar {
         flex-direction: column;
-        align-items: flex-start
+        align-items: flex-start;
+        gap: 10px;
+        padding: 2px 2px 4px;
+      }
+
+      .topbar h1 {
+        font-size: 20px;
+      }
+
+      .topbar .actions {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr 1fr 1.2fr;
+        gap: 6px;
+      }
+
+      .topbar .actions .btn {
+        text-align: center;
+        padding: 9px 8px;
+        font-size: 12px;
+      }
+
+      .card,
+      .chart-box {
+        padding: 15px;
+        border-radius: 16px;
+      }
+
+      .kpi-value {
+        font-size: 32px;
       }
 
       .mini-stats {
-        grid-template-columns: 1fr 1fr
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+      }
+
+      .mini-card {
+        padding: 10px;
+      }
+
+      .mini-val {
+        font-size: 16px;
+      }
+
+      .toolbar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .field,
+      .field.search {
+        width: 100%;
+        min-width: 0;
+        font-size: 16px;
+        padding: 11px 14px;
       }
 
       .topic {
-        grid-template-columns: 20px 1fr
+        grid-template-columns: 22px 1fr;
+        gap: 10px;
+        padding: 12px;
+      }
+
+      .topic input[type=checkbox] {
+        width: 18px;
+        height: 18px;
       }
 
       .topic select {
-        grid-column: 2
+        grid-column: 2;
+        font-size: 14px;
+        padding: 9px 12px;
+      }
+
+      .qtext {
+        font-size: 14px;
+      }
+
+      .qopts {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .qopts button {
+        padding: 12px;
+        font-size: 14px;
       }
 
       .formgrid {
-        grid-template-columns: 1fr
+        grid-template-columns: 1fr;
       }
 
       .formgrid .wide {
-        grid-column: auto
+        grid-column: auto;
+      }
+
+      .quizquestion {
+        font-size: 15px;
       }
 
       .quizanswer {
-        flex-direction: column
+        flex-direction: column;
+      }
+
+      .review-item {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .review-item .actions {
+        justify-content: flex-start;
+      }
+
+      .list-row .row-title {
+        white-space: normal;
+      }
+
+      .barrow {
+        grid-template-columns: 100px 1fr 36px;
+      }
+
+      .dots-row {
+        justify-content: space-between;
+        gap: 6px;
+      }
+
+      .day-dot {
+        width: 36px;
+        height: 36px;
+        font-size: 10px;
+      }
+
+      footer {
+        padding-bottom: 14px !important;
       }
     }
   </style>
@@ -1188,6 +1359,7 @@
           SEEDF Studio
           <small>Pedagogia · Edital 50/2026</small>
         </div>
+        <span class="mobile-sync-badge" id="mobileSyncBadge">Local</span>
       </div>
 
       <div class="side-search">
@@ -1195,12 +1367,36 @@
       </div>
 
       <nav class="nav" id="nav">
-        <button class="active" data-view="dashboard"><span class="ico">▦</span> Visão geral</button>
-        <button data-view="edital"><span class="ico">☷</span> Checklist do edital</button>
-        <button data-view="questoes"><span class="ico">◎</span> Questões</button>
-        <button data-view="simulados"><span class="ico">◷</span> Simulados</button>
-        <button data-view="revisoes"><span class="ico">↻</span> Revisões</button>
-        <button data-view="plano"><span class="ico">▤</span> Plano de estudos</button>
+        <button class="active" data-view="dashboard">
+          <span class="ico">▦</span>
+          <span class="lbl-full">Visão geral</span>
+          <span class="lbl-short">Início</span>
+        </button>
+        <button data-view="edital">
+          <span class="ico">☷</span>
+          <span class="lbl-full">Checklist do edital</span>
+          <span class="lbl-short">Edital</span>
+        </button>
+        <button data-view="questoes">
+          <span class="ico">◎</span>
+          <span class="lbl-full">Questões</span>
+          <span class="lbl-short">Questões</span>
+        </button>
+        <button data-view="simulados">
+          <span class="ico">◷</span>
+          <span class="lbl-full">Simulados</span>
+          <span class="lbl-short">Simulado</span>
+        </button>
+        <button data-view="revisoes">
+          <span class="ico">↻</span>
+          <span class="lbl-full">Revisões</span>
+          <span class="lbl-short">Revisão</span>
+        </button>
+        <button data-view="plano">
+          <span class="ico">▤</span>
+          <span class="lbl-full">Plano de estudos</span>
+          <span class="lbl-short">Plano</span>
+        </button>
       </nav>
 
       <div class="side-bottom">
@@ -1437,7 +1633,8 @@
               <div class="wide"><label>Comentário / justificativa</label><textarea class="field full" id="newQExplain"
                   placeholder="Explique por que o item está certo ou errado..."></textarea></div>
             </div>
-            <button class="btn primary" style="margin-top:12px" onclick="addQuestion()">Salvar questão</button>
+            <button class="btn primary" style="margin-top:12px;width:100%" onclick="addQuestion()">Salvar
+              questão</button>
           </div>
         </div>
       </section>
@@ -1469,7 +1666,7 @@
             </div>
             <p class="muted small" style="line-height:1.5">Regra de pontuação: +1 por acerto, −1 por erro e 0 por item
               em branco. O resultado depende das questões cadastradas e não representa uma prova oficial.</p>
-            <button class="btn primary" onclick="startSim()">Iniciar simulado</button>
+            <button class="btn primary" style="width:100%" onclick="startSim()">Iniciar simulado</button>
           </div>
           <div class="card">
             <div class="card-head">
@@ -1510,7 +1707,8 @@
             <input class="field full" type="date" id="reviewDate">
             <label style="margin-top:10px">Observação</label>
             <textarea class="field full" id="reviewNote" placeholder="O que precisa recuperar da memória?"></textarea>
-            <button class="btn primary" style="margin-top:12px" onclick="addReview()">Agendar revisão</button>
+            <button class="btn primary" style="margin-top:12px;width:100%" onclick="addReview()">Agendar
+              revisão</button>
           </div>
         </div>
         <div class="card" style="margin-top:16px">
@@ -1773,6 +1971,10 @@
       if (meta) {
         meta.innerHTML = `Banca: Instituto Quadrix<br>${texto}`;
       }
+      const badge = document.getElementById("mobileSyncBadge");
+      if (badge) {
+        badge.textContent = texto.includes("✓") ? "Nuvem ✓" : (texto.includes("Offline") ? "Offline" : (texto.includes("Salvando") ? "Salvando..." : "Local"));
+      }
     }
 
     async function carregarDaNuvem() {
@@ -1861,7 +2063,6 @@
 
     let externalQuestions = [];
 
-    // Única função questionPool() — agora inclui externalQuestions (questoes.json)
     function questionPool() {
       const map = new Map();
       [...seeded, ...externalQuestions, ...state.questions].forEach(q => {
@@ -1949,6 +2150,7 @@
         revisoes: "Revisões",
         plano: "Plano de estudos"
       })[id];
+      window.scrollTo({ top: 0, behavior: "smooth" });
       if (id === "edital") renderTopics();
       if (id === "questoes") { popularFiltrosQuestoes(); renderQuestions(); }
       if (id === "revisoes") renderReviews();
